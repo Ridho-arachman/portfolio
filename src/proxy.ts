@@ -122,6 +122,6 @@ export const config = {
      * - favicon.ico (favicon file)
      * - public files (robots.txt, sitemap.xml, etc.)
      */
-    "/((?!api|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|.*\\.png$|.*\\.jpg$|.*\\.svg$|.*\\.ico$).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|.*\\.png$|.*\\.jpg$|.*\\.svg$|.*\\.ico$|.*\\.pdf$).*)",
   ],
 };
