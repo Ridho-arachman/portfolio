@@ -1,0 +1,74 @@
+name: Agent Task
+description: Brief for an AI agent (OpenCode via Orca). One issue = one agent = one worktree.
+labels: ["agent-task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Brief must be self-contained: the agent has no access to any conversation.
+        Repo rules in AGENTS.md apply to this issue, including the mandatory
+        review gate before any commit/push.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What must be done and why, in 1-2 sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Files/directories the agent MAY touch, and what is forbidden.
+    validations:
+      required: true
+  - type: dropdown
+    id: touch
+    attributes:
+      label: Touch area
+      description: Decides serial vs parallel dispatch. Schema issues always run serial.
+      options:
+        - ui
+        - pages
+        - schema
+        - ci
+        - docs
+        - other
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      description: "Large: a lead agent writes the plan first, human approves, then implementer is dispatched."
+      options:
+        - small
+        - medium
+        - large
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Done criteria that can be verified, not claims.
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: How to verify
+      description: Commands that must pass, e.g. npm run lint, npx tsc --noEmit, npm test.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+      description: Prohibitions and what to do when blocked.
+      placeholder: |
+        - No git commit/push without explicit human review approval.
+        - Never touch .env or credentials.
+        - If blocked after 3 attempts: stop and report, do not improvise.
+    validations:
+      required: true
